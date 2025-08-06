@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela Periódica Completa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            color: #f1c40f;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .search-box {
+            display: flex;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+        }
+        
+        .search-box button {
+            padding: 0 20px;
+            background: #f1c40f;
+            color: #2c3e50;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #f39c12;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 0 5px;
+            font-size: 0.9rem;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .legend-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .periodic-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        .periodic-table {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            gap: 4px;
+            margin: 0 auto;
+            min-width: 1200px;
+        }
+        
+        .element {
+            aspect-ratio: 1/1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .element::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .element:hover {
+            transform: scale(1.12);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .element:hover::after {
+            opacity: 1;
+        }
+        
+        .number {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            font-size: 0.65rem;
+            opacity: 0.8;
+            font-weight: bold;
+        }
+        
+        .symbol {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 8px 0 2px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .name {
+            font-size: 0.55rem;
+            text-align: center;
+            opacity: 0.9;
+            margin-top: 2px;
+            line-height: 1.2;
+            padding: 0 2px;
+        }
+        
+        /* Cores por categoria */
+        .alkali-metal { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .alkaline-earth { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .transition-metal { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .post-transition { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        .metalloid { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .nonmetal { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .halogen { background: linear-gradient(135deg, #f1c40f, #f39c12); }
+        .noble-gas { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .lanthanide { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .actinide { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .unknown { background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+        
+        /* Espaços vazios */
+        .empty {
+            visibility: hidden;
+        }
+        
+        /* Modal - Correções aplicadas aqui */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1c2836, #0e1a2b);
+            width: 90%;
+            max-width: 850px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            animation: scaleIn 0.3s forwards;
+            margin: 20px 0;
+        }
+        
+        @keyframes scaleIn {
+            to { transform: scale(1); }
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .modal-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(241,196,15,0.1), rgba(0,0,0,0));
+            pointer-events: none;
+        }
+        
+        .modal-symbol {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-right: 25px;
+            width: 100px;
+            text-align: center;
+            color: #f1c40f;
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+        }
+        
+        .modal-name {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+        
+        .modal-number {
+            font-size: 1.3rem;
+            opacity: 0.8;
+        }
+        
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 30px;
+            gap: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .info-group {
+            margin-bottom: 25px;
+        }
+        
+        .info-group h3 {
+            color: #f1c40f;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-group h3 i {
+            margin-right: 10px;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .info-label {
+            font-weight: bold;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            min-width: 200px;
+        }
+        
+        .info-label i {
+            margin-right: 8px;
+            width: 20px;
+            color: #f1c40f;
+        }
+        
+        .info-value {
+            text-align: right;
+            max-width: 60%;
+            overflow-wrap: break-word;
+        }
+        
+        .electron-config {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f1c40f;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: #fff;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 1001;
+        }
+        
+        .close:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 25px;
+            font-size: 1.1rem;
+            color: #f1c40f;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(241, 196, 15, 0.1), transparent);
+            pointer-events: none;
+        }
+        
+        @media (max-width: 1200px) {
+            .periodic-container {
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .modal-symbol {
+                margin: 0 0 15px 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .modal-name {
+                font-size: 1.8rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .legend-item {
+                font-size: 0.8rem;
+                padding: 4px 8px;
+            }
+            
+            .modal-body {
+                padding: 15px;
+            }
+            
+            .info-group h3 {
+                font-size: 1.2rem;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .info-label, .info-value {
+                width: 100%;
+                text-align: left;
+            }
+        }
+        
+        .empty-space {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        .element-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .element-category {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 3px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-atom"></i> Tabela Periódica Completa</h1>
+            <p class="subtitle">Explore todos os 118 elementos químicos - clique em qualquer elemento para informações detalhadas</p>
+            
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchElement" placeholder="Pesquisar elemento (nome ou símbolo)...">
+                    <button id="searchButton"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color alkali-metal"></div>
+                    <span>Metais Alcalinos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color alkaline-earth"></div>
+                    <span>Metais Alcalino-Terrosos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color transition-metal"></div>
+                    <span>Metais de Transição</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color metalloid"></div>
+                    <span>Semimetais</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color nonmetal"></div>
+                    <span>Não Metais</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color halogen"></div>
+                    <span>Halogênios</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color noble-gas"></div>
+                    <span>Gases Nobres</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color lanthanide"></div>
+                    <span>Lantanídeos</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color actinide"></div>
+                    <span>Actinídeos</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="periodic-container">
+            <div class="periodic-table" id="periodicTable">
+                <!-- A tabela periódica será gerada via JavaScript -->
+            </div>
+        </div>
+        
+        <div class="modal" id="elementModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <div class="modal-header">
+                    <div class="modal-symbol" id="modalSymbol">H</div>
+                    <div class="element-info">
+                        <h2 class="modal-name" id="modalName">Hidrogênio</h2>
+                        <div class="modal-number" id="modalNumber">Número Atômico: 1</div>
+                        <div class="element-category" id="modalCategory">Não Metal</div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <div class="info-group">
+                            <h3><i class="fas fa-info-circle"></i> Informações Gerais</h3>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-weight"></i> Massa Atômica:</span>
+                                <span class="info-value" id="atomicMass">1.008 u</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-cube"></i> Densidade:</span>
+                                <span class="info-value" id="density">0.0000899 g/cm³</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-tag"></i> Categoria:</span>
+                                <span class="info-value" id="category">Não metal</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-fire"></i> Estado Padrão:</span>
+                                <span class="info-value" id="phase">Gás</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <h3><i class="fas fa-thermometer-half"></i> Propriedades Físicas</h3>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-snowflake"></i> Ponto de Fusão:</span>
+                                <span class="info-value" id="meltingPoint">-259.16 °C</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-temperature-high"></i> Ponto de Ebulição:</span>
+                                <span class="info-value" id="boilingPoint">-252.87 °C</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-fire"></i> Calor de Fusão:</span>
+                                <span class="info-value" id="heatFusion">0.558 kJ/mol</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="info-group">
+                            <h3><i class="fas fa-atom"></i> Propriedades Atômicas</h3>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-magnet"></i> Eletronegatividade:</span>
+                                <span class="info-value" id="electronegativity">2.20</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-ruler"></i> Raio Atômico:</span>
+                                <span class="info-value" id="atomicRadius">53 pm</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-exchange-alt"></i> Estados de Oxidação:</span>
+                                <span class="info-value" id="oxidationStates">+1, -1</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-microchip"></i> Configuração Eletrônica:</span>
+                            </div>
+                            <div class="electron-config" id="electronConfig">1s¹</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <h3><i class="fas fa-history"></i> História e Origem</h3>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-user"></i> Descobridor:</span>
+                                <span class="info-value" id="discoveredBy">Henry Cavendish</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-calendar"></i> Ano de Descoberta:</span>
+                                <span class="info-value" id="discoveryYear">1766</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label"><i class="fas fa-book"></i> Origem do Nome:</span>
+                                <span class="info-value" id="namedBy">Do grego "hydro" (água) e "genes" (formador)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            Desenvolvido pelo Prof. Ms. Antonio Carlos de Lima Filho
+        </footer>
+    </div>
+
+    <script>
+        // Dados de todos os 118 elementos químicos
+        const elements = [
+            // Período 1
+            { number: 1, symbol: "H", name: "Hidrogênio", category: "nonmetal", atomicMass: "1.008", density: "0.0000899", phase: "Gás", meltingPoint: "-259.16 °C", boilingPoint: "-252.87 °C", heatFusion: "0.558", electronegativity: "2.20", atomicRadius: "53", oxidationStates: "+1, -1", electronConfig: "1s¹", discoveredBy: "Henry Cavendish", discoveryYear: "1766", namedBy: "Do grego 'hydro' (água) e 'genes' (formador)" },
+            { number: 2, symbol: "He", name: "Hélio", category: "noble-gas", atomicMass: "4.0026", density: "0.0001785", phase: "Gás", meltingPoint: "-272.20 °C", boilingPoint: "-268.93 °C", heatFusion: "0.02", electronegativity: "-", atomicRadius: "31", oxidationStates: "0", electronConfig: "1s²", discoveredBy: "Pierre Janssen", discoveryYear: "1868", namedBy: "Do grego 'helios' (sol)" },
+            
+            // Período 2
+            { number: 3, symbol: "Li", name: "Lítio", category: "alkali-metal", atomicMass: "6.94", density: "0.534", phase: "Sólido", meltingPoint: "180.54 °C", boilingPoint: "1342 °C", heatFusion: "3.00", electronegativity: "0.98", atomicRadius: "167", oxidationStates: "+1", electronConfig: "[He] 2s¹", discoveredBy: "Johan August Arfwedson", discoveryYear: "1817", namedBy: "Do grego 'lithos' (pedra)" },
+            { number: 4, symbol: "Be", name: "Berílio", category: "alkaline-earth", atomicMass: "9.0122", density: "1.85", phase: "Sólido", meltingPoint: "1287 °C", boilingPoint: "2469 °C", heatFusion: "7.895", electronegativity: "1.57", atomicRadius: "112", oxidationStates: "+2", electronConfig: "[He] 2s²", discoveredBy: "Louis Nicolas Vauquelin", discoveryYear: "1798", namedBy: "Do mineral berilo" },
+            { number: 5, symbol: "B", name: "Boro", category: "metalloid", atomicMass: "10.81", density: "2.34", phase: "Sólido", meltingPoint: "2076 °C", boilingPoint: "3927 °C", heatFusion: "50.2", electronegativity: "2.04", atomicRadius: "87", oxidationStates: "+3", electronConfig: "[He] 2s² 2p¹", discoveredBy: "Joseph Louis Gay-Lussac", discoveryYear: "1808", namedBy: "Do árabe 'buraq' e persa 'burah'" },
+            { number: 6, symbol: "C", name: "Carbono", category: "nonmetal", atomicMass: "12.011", density: "2.267", phase: "Sólido", meltingPoint: "3550 °C", boilingPoint: "3827 °C", heatFusion: "-", electronegativity: "2.55", atomicRadius: "67", oxidationStates: "+4, +2, -4", electronConfig: "[He] 2s² 2p²", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do latim 'carbo' (carvão)" },
+            { number: 7, symbol: "N", name: "Nitrogênio", category: "nonmetal", atomicMass: "14.007", density: "0.0012506", phase: "Gás", meltingPoint: "-210.00 °C", boilingPoint: "-195.79 °C", heatFusion: "0.36", electronegativity: "3.04", atomicRadius: "56", oxidationStates: "+5, +4, +3, +2, +1, -1, -2, -3", electronConfig: "[He] 2s² 2p³", discoveredBy: "Daniel Rutherford", discoveryYear: "1772", namedBy: "Do grego 'nitron' e 'genes' (formador de nitro)" },
+            { number: 8, symbol: "O", name: "Oxigênio", category: "nonmetal", atomicMass: "15.999", density: "0.001429", phase: "Gás", meltingPoint: "-218.79 °C", boilingPoint: "-182.95 °C", heatFusion: "0.222", electronegativity: "3.44", atomicRadius: "48", oxidationStates: "-2, -1", electronConfig: "[He] 2s² 2p⁴", discoveredBy: "Joseph Priestley", discoveryYear: "1774", namedBy: "Do grego 'oxy' (ácido) e 'genes' (formador)" },
+            { number: 9, symbol: "F", name: "Flúor", category: "halogen", atomicMass: "18.998", density: "0.001696", phase: "Gás", meltingPoint: "-219.67 °C", boilingPoint: "-188.11 °C", heatFusion: "0.26", electronegativity: "3.98", atomicRadius: "42", oxidationStates: "-1", electronConfig: "[He] 2s² 2p⁵", discoveredBy: "Henri Moissan", discoveryYear: "1886", namedBy: "Do latim 'fluere' (fluir)" },
+            { number: 10, symbol: "Ne", name: "Neônio", category: "noble-gas", atomicMass: "20.180", density: "0.0008999", phase: "Gás", meltingPoint: "-248.59 °C", boilingPoint: "-246.08 °C", heatFusion: "0.3317", electronegativity: "-", atomicRadius: "38", oxidationStates: "0", electronConfig: "[He] 2s² 2p⁶", discoveredBy: "William Ramsay", discoveryYear: "1898", namedBy: "Do grego 'neos' (novo)" },
+            
+            // Período 3
+            { number: 11, symbol: "Na", name: "Sódio", category: "alkali-metal", atomicMass: "22.990", density: "0.968", phase: "Sólido", meltingPoint: "97.72 °C", boilingPoint: "883 °C", heatFusion: "2.60", electronegativity: "0.93", atomicRadius: "190", oxidationStates: "+1", electronConfig: "[Ne] 3s¹", discoveredBy: "Humphry Davy", discoveryYear: "1807", namedBy: "Do inglês 'soda'" },
+            { number: 12, symbol: "Mg", name: "Magnésio", category: "alkaline-earth", atomicMass: "24.305", density: "1.738", phase: "Sólido", meltingPoint: "650 °C", boilingPoint: "1090 °C", heatFusion: "8.48", electronegativity: "1.31", atomicRadius: "145", oxidationStates: "+2", electronConfig: "[Ne] 3s²", discoveredBy: "Joseph Black", discoveryYear: "1755", namedBy: "De Magnésia, região da Grécia" },
+            { number: 13, symbol: "Al", name: "Alumínio", category: "post-transition", atomicMass: "26.982", density: "2.70", phase: "Sólido", meltingPoint: "660.32 °C", boilingPoint: "2519 °C", heatFusion: "10.7", electronegativity: "1.61", atomicRadius: "118", oxidationStates: "+3", electronConfig: "[Ne] 3s² 3p¹", discoveredBy: "Hans Christian Ørsted", discoveryYear: "1825", namedBy: "Do latim 'alumen' (alúmen)" },
+            { number: 14, symbol: "Si", name: "Silício", category: "metalloid", atomicMass: "28.085", density: "2.329", phase: "Sólido", meltingPoint: "1414 °C", boilingPoint: "3265 °C", heatFusion: "50.21", electronegativity: "1.90", atomicRadius: "111", oxidationStates: "+4, +2, -4", electronConfig: "[Ne] 3s² 3p²", discoveredBy: "Jöns Jacob Berzelius", discoveryYear: "1824", namedBy: "Do latim 'silex' (pedra)" },
+            { number: 15, symbol: "P", name: "Fósforo", category: "nonmetal", atomicMass: "30.974", density: "1.82", phase: "Sólido", meltingPoint: "44.15 °C", boilingPoint: "280.5 °C", heatFusion: "0.64", electronegativity: "2.19", atomicRadius: "98", oxidationStates: "+5, +3, -3", electronConfig: "[Ne] 3s² 3p³", discoveredBy: "Hennig Brand", discoveryYear: "1669", namedBy: "Do grego 'phosphoros' (portador de luz)" },
+            { number: 16, symbol: "S", name: "Enxofre", category: "nonmetal", atomicMass: "32.06", density: "2.07", phase: "Sólido", meltingPoint: "115.21 °C", boilingPoint: "444.72 °C", heatFusion: "1.73", electronegativity: "2.58", atomicRadius: "88", oxidationStates: "+6, +4, -2", electronConfig: "[Ne] 3s² 3p⁴", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do sânscrito 'sulvere' ou latim 'sulfur'" },
+            { number: 17, symbol: "Cl", name: "Cloro", category: "halogen", atomicMass: "35.45", density: "0.003214", phase: "Gás", meltingPoint: "-101.5 °C", boilingPoint: "-34.04 °C", heatFusion: "3.2", electronegativity: "3.16", atomicRadius: "79", oxidationStates: "+7, +5, +3, +1, -1", electronConfig: "[Ne] 3s² 3p⁵", discoveredBy: "Carl Wilhelm Scheele", discoveryYear: "1774", namedBy: "Do grego 'chloros' (verde)" },
+            { number: 18, symbol: "Ar", name: "Argônio", category: "noble-gas", atomicMass: "39.95", density: "0.0017837", phase: "Gás", meltingPoint: "-189.34 °C", boilingPoint: "-185.85 °C", heatFusion: "1.18", electronegativity: "-", atomicRadius: "71", oxidationStates: "0", electronConfig: "[Ne] 3s² 3p⁶", discoveredBy: "Lord Rayleigh", discoveryYear: "1894", namedBy: "Do grego 'argos' (inativo)" },
+            
+            // Período 4
+            { number: 19, symbol: "K", name: "Potássio", category: "alkali-metal", atomicMass: "39.098", density: "0.89", phase: "Sólido", meltingPoint: "63.38 °C", boilingPoint: "759 °C", heatFusion: "2.33", electronegativity: "0.82", atomicRadius: "243", oxidationStates: "+1", electronConfig: "[Ar] 4s¹", discoveredBy: "Humphry Davy", discoveryYear: "1807", namedBy: "Do inglês 'potash' (potássio)" },
+            { number: 20, symbol: "Ca", name: "Cálcio", category: "alkaline-earth", atomicMass: "40.078", density: "1.54", phase: "Sólido", meltingPoint: "842 °C", boilingPoint: "1484 °C", heatFusion: "8.54", electronegativity: "1.00", atomicRadius: "194", oxidationStates: "+2", electronConfig: "[Ar] 4s²", discoveredBy: "Humphry Davy", discoveryYear: "1808", namedBy: "Do latim 'calx' (cal)" },
+            { number: 21, symbol: "Sc", name: "Escândio", category: "transition-metal", atomicMass: "44.956", density: "2.985", phase: "Sólido", meltingPoint: "1541 °C", boilingPoint: "2836 °C", heatFusion: "14.1", electronegativity: "1.36", atomicRadius: "184", oxidationStates: "+3", electronConfig: "[Ar] 3d¹ 4s²", discoveredBy: "Lars Fredrik Nilson", discoveryYear: "1879", namedBy: "Da Escandinávia" },
+            { number: 22, symbol: "Ti", name: "Titânio", category: "transition-metal", atomicMass: "47.867", density: "4.54", phase: "Sólido", meltingPoint: "1668 °C", boilingPoint: "3287 °C", heatFusion: "15.45", electronegativity: "1.54", atomicRadius: "176", oxidationStates: "+4, +3, +2", electronConfig: "[Ar] 3d² 4s²", discoveredBy: "William Gregor", discoveryYear: "1791", namedBy: "Da mitologia grega, os Titãs" },
+            { number: 23, symbol: "V", name: "Vanádio", category: "transition-metal", atomicMass: "50.942", density: "6.11", phase: "Sólido", meltingPoint: "1910 °C", boilingPoint: "3407 °C", heatFusion: "20.9", electronegativity: "1.63", atomicRadius: "171", oxidationStates: "+5, +4, +3, +2", electronConfig: "[Ar] 3d³ 4s²", discoveredBy: "Andrés Manuel del Río", discoveryYear: "1801", namedBy: "Da deusa escandinava Vanadis" },
+            { number: 24, symbol: "Cr", name: "Cromo", category: "transition-metal", atomicMass: "51.996", density: "7.15", phase: "Sólido", meltingPoint: "1907 °C", boilingPoint: "2671 °C", heatFusion: "20.5", electronegativity: "1.66", atomicRadius: "166", oxidationStates: "+6, +3, +2", electronConfig: "[Ar] 3d⁵ 4s¹", discoveredBy: "Louis Nicolas Vauquelin", discoveryYear: "1794", namedBy: "Do grego 'chroma' (cor)" },
+            { number: 25, symbol: "Mn", name: "Manganês", category: "transition-metal", atomicMass: "54.938", density: "7.44", phase: "Sólido", meltingPoint: "1246 °C", boilingPoint: "2061 °C", heatFusion: "12.91", electronegativity: "1.55", atomicRadius: "161", oxidationStates: "+7, +4, +3, +2", electronConfig: "[Ar] 3d⁵ 4s²", discoveredBy: "Torbern Olof Bergman", discoveryYear: "1774", namedBy: "Do latim 'magnes' (ímã)" },
+            { number: 26, symbol: "Fe", name: "Ferro", category: "transition-metal", atomicMass: "55.845", density: "7.874", phase: "Sólido", meltingPoint: "1538 °C", boilingPoint: "2862 °C", heatFusion: "13.8", electronegativity: "1.83", atomicRadius: "156", oxidationStates: "+3, +2", electronConfig: "[Ar] 3d⁶ 4s²", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do anglo-saxão 'iron'" },
+            { number: 27, symbol: "Co", name: "Cobalto", category: "transition-metal", atomicMass: "58.933", density: "8.90", phase: "Sólido", meltingPoint: "1495 °C", boilingPoint: "2927 °C", heatFusion: "16.06", electronegativity: "1.88", atomicRadius: "152", oxidationStates: "+3, +2", electronConfig: "[Ar] 3d⁷ 4s²", discoveredBy: "Georg Brandt", discoveryYear: "1735", namedBy: "Do alemão 'kobold' (espírito maligno)" },
+            { number: 28, symbol: "Ni", name: "Níquel", category: "transition-metal", atomicMass: "58.693", density: "8.908", phase: "Sólido", meltingPoint: "1455 °C", boilingPoint: "2913 °C", heatFusion: "17.48", electronegativity: "1.91", atomicRadius: "149", oxidationStates: "+3, +2", electronConfig: "[Ar] 3d⁸ 4s²", discoveredBy: "Axel Fredrik Cronstedt", discoveryYear: "1751", namedBy: "Do alemão 'kupfernickel' (cobre do diabo)" },
+            { number: 29, symbol: "Cu", name: "Cobre", category: "transition-metal", atomicMass: "63.546", density: "8.96", phase: "Sólido", meltingPoint: "1084.62 °C", boilingPoint: "2562 °C", heatFusion: "13.26", electronegativity: "1.90", atomicRadius: "145", oxidationStates: "+2, +1", electronConfig: "[Ar] 3d¹⁰ 4s¹", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do latim 'cuprum' (ilha de Chipre)" },
+            { number: 30, symbol: "Zn", name: "Zinco", category: "transition-metal", atomicMass: "65.38", density: "7.14", phase: "Sólido", meltingPoint: "419.53 °C", boilingPoint: "907 °C", heatFusion: "7.35", electronegativity: "1.65", atomicRadius: "142", oxidationStates: "+2", electronConfig: "[Ar] 3d¹⁰ 4s²", discoveredBy: "Andreas Marggraf", discoveryYear: "1746", namedBy: "Do alemão 'zink'" },
+            { number: 31, symbol: "Ga", name: "Gálio", category: "post-transition", atomicMass: "69.723", density: "5.91", phase: "Sólido", meltingPoint: "29.76 °C", boilingPoint: "2204 °C", heatFusion: "5.59", electronegativity: "1.81", atomicRadius: "136", oxidationStates: "+3", electronConfig: "[Ar] 3d¹⁰ 4s² 4p¹", discoveredBy: "Paul-Émile Lecoq de Boisbaudran", discoveryYear: "1875", namedBy: "Do latim 'Gallia' (França)" },
+            { number: 32, symbol: "Ge", name: "Germânio", category: "metalloid", atomicMass: "72.630", density: "5.323", phase: "Sólido", meltingPoint: "938.25 °C", boilingPoint: "2833 °C", heatFusion: "31.8", electronegativity: "2.01", atomicRadius: "125", oxidationStates: "+4, +2", electronConfig: "[Ar] 3d¹⁰ 4s² 4p²", discoveredBy: "Clemens Winkler", discoveryYear: "1886", namedBy: "Do latim 'Germania' (Alemanha)" },
+            { number: 33, symbol: "As", name: "Arsênio", category: "metalloid", atomicMass: "74.922", density: "5.727", phase: "Sólido", meltingPoint: "817 °C", boilingPoint: "614 °C", heatFusion: "27.7", electronegativity: "2.18", atomicRadius: "114", oxidationStates: "+5, +3, -3", electronConfig: "[Ar] 3d¹⁰ 4s² 4p³", discoveredBy: "Albertus Magnus", discoveryYear: "1250", namedBy: "Do grego 'arsenikon'" },
+            { number: 34, symbol: "Se", name: "Selênio", category: "nonmetal", atomicMass: "78.971", density: "4.809", phase: "Sólido", meltingPoint: "221 °C", boilingPoint: "685 °C", heatFusion: "5.4", electronegativity: "2.55", atomicRadius: "103", oxidationStates: "+6, +4, -2", electronConfig: "[Ar] 3d¹⁰ 4s² 4p⁴", discoveredBy: "Jöns Jacob Berzelius", discoveryYear: "1817", namedBy: "Do grego 'selene' (lua)" },
+            { number: 35, symbol: "Br", name: "Bromo", category: "halogen", atomicMass: "79.904", density: "3.122", phase: "Líquido", meltingPoint: "-7.2 °C", boilingPoint: "58.8 °C", heatFusion: "5.8", electronegativity: "2.96", atomicRadius: "94", oxidationStates: "+5, +1, -1", electronConfig: "[Ar] 3d¹⁰ 4s² 4p⁵", discoveredBy: "Antoine Jérôme Balard", discoveryYear: "1826", namedBy: "Do grego 'bromos' (mau cheiro)" },
+            { number: 36, symbol: "Kr", name: "Criptônio", category: "noble-gas", atomicMass: "83.798", density: "0.003733", phase: "Gás", meltingPoint: "-157.36 °C", boilingPoint: "-153.22 °C", heatFusion: "1.64", electronegativity: "3.00", atomicRadius: "88", oxidationStates: "0", electronConfig: "[Ar] 3d¹⁰ 4s² 4p⁶", discoveredBy: "William Ramsay", discoveryYear: "1898", namedBy: "Do grego 'kryptos' (oculto)" },
+            
+            // Período 5
+            { number: 37, symbol: "Rb", name: "Rubídio", category: "alkali-metal", atomicMass: "85.468", density: "1.532", phase: "Sólido", meltingPoint: "39.31 °C", boilingPoint: "688 °C", heatFusion: "2.19", electronegativity: "0.82", atomicRadius: "265", oxidationStates: "+1", electronConfig: "[Kr] 5s¹", discoveredBy: "Robert Bunsen", discoveryYear: "1861", namedBy: "Do latim 'rubidus' (vermelho)" },
+            { number: 38, symbol: "Sr", name: "Estrôncio", category: "alkaline-earth", atomicMass: "87.62", density: "2.64", phase: "Sólido", meltingPoint: "777 °C", boilingPoint: "1382 °C", heatFusion: "8.3", electronegativity: "0.95", atomicRadius: "219", oxidationStates: "+2", electronConfig: "[Kr] 5s²", discoveredBy: "William Cruickshank", discoveryYear: "1787", namedBy: "De Strontian, Escócia" },
+            { number: 39, symbol: "Y", name: "Ítrio", category: "transition-metal", atomicMass: "88.906", density: "4.47", phase: "Sólido", meltingPoint: "1526 °C", boilingPoint: "3345 °C", heatFusion: "11.4", electronegativity: "1.22", atomicRadius: "212", oxidationStates: "+3", electronConfig: "[Kr] 4d¹ 5s²", discoveredBy: "Johan Gadolin", discoveryYear: "1794", namedBy: "De Ytterby, Suécia" },
+            { number: 40, symbol: "Zr", name: "Zircônio", category: "transition-metal", atomicMass: "91.224", density: "6.52", phase: "Sólido", meltingPoint: "1855 °C", boilingPoint: "4409 °C", heatFusion: "16.9", electronegativity: "1.33", atomicRadius: "206", oxidationStates: "+4", electronConfig: "[Kr] 4d² 5s²", discoveredBy: "Martin Heinrich Klaproth", discoveryYear: "1789", namedBy: "Do mineral zircão" },
+            { number: 41, symbol: "Nb", name: "Nióbio", category: "transition-metal", atomicMass: "92.906", density: "8.57", phase: "Sólido", meltingPoint: "2477 °C", boilingPoint: "4744 °C", heatFusion: "26.8", electronegativity: "1.6", atomicRadius: "198", oxidationStates: "+5, +3", electronConfig: "[Kr] 4d⁴ 5s¹", discoveredBy: "Charles Hatchett", discoveryYear: "1801", namedBy: "De Niobe, filha de Tântalo" },
+            { number: 42, symbol: "Mo", name: "Molibdênio", category: "transition-metal", atomicMass: "95.95", density: "10.22", phase: "Sólido", meltingPoint: "2623 °C", boilingPoint: "4639 °C", heatFusion: "37.48", electronegativity: "2.16", atomicRadius: "190", oxidationStates: "+6", electronConfig: "[Kr] 4d⁵ 5s¹", discoveredBy: "Carl Wilhelm Scheele", discoveryYear: "1778", namedBy: "Do grego 'molybdos' (chumbo)" },
+            { number: 43, symbol: "Tc", name: "Tecnécio", category: "transition-metal", atomicMass: "98", density: "11.50", phase: "Sólido", meltingPoint: "2157 °C", boilingPoint: "4265 °C", heatFusion: "23", electronegativity: "1.9", atomicRadius: "183", oxidationStates: "+7, +6, +4", electronConfig: "[Kr] 4d⁵ 5s²", discoveredBy: "Emilio Segrè", discoveryYear: "1937", namedBy: "Do grego 'technetos' (artificial)" },
+            { number: 44, symbol: "Ru", name: "Rutênio", category: "transition-metal", atomicMass: "101.07", density: "12.37", phase: "Sólido", meltingPoint: "2334 °C", boilingPoint: "4150 °C", heatFusion: "25.7", electronegativity: "2.2", atomicRadius: "178", oxidationStates: "+3", electronConfig: "[Kr] 4d⁷ 5s¹", discoveredBy: "Karl Ernst Claus", discoveryYear: "1844", namedBy: "Do latim 'Ruthenia' (Rússia)" },
+            { number: 45, symbol: "Rh", name: "Ródio", category: "transition-metal", atomicMass: "102.91", density: "12.41", phase: "Sólido", meltingPoint: "1964 °C", boilingPoint: "3695 °C", heatFusion: "21.7", electronegativity: "2.28", atomicRadius: "173", oxidationStates: "+3", electronConfig: "[Kr] 4d⁸ 5s¹", discoveredBy: "William Hyde Wollaston", discoveryYear: "1803", namedBy: "Do grego 'rhodon' (rosa)" },
+            { number: 46, symbol: "Pd", name: "Paládio", category: "transition-metal", atomicMass: "106.42", density: "12.02", phase: "Sólido", meltingPoint: "1554.9 °C", boilingPoint: "2963 °C", heatFusion: "16.7", electronegativity: "2.20", atomicRadius: "169", oxidationStates: "+2, +4", electronConfig: "[Kr] 4d¹⁰", discoveredBy: "William Hyde Wollaston", discoveryYear: "1803", namedBy: "Do asteroide Pallas" },
+            { number: 47, symbol: "Ag", name: "Prata", category: "transition-metal", atomicMass: "107.87", density: "10.49", phase: "Sólido", meltingPoint: "961.78 °C", boilingPoint: "2162 °C", heatFusion: "11.3", electronegativity: "1.93", atomicRadius: "165", oxidationStates: "+1", electronConfig: "[Kr] 4d¹⁰ 5s¹", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do anglo-saxão 'siolfur'" },
+            { number: 48, symbol: "Cd", name: "Cádmio", category: "transition-metal", atomicMass: "112.41", density: "8.69", phase: "Sólido", meltingPoint: "321.07 °C", boilingPoint: "767 °C", heatFusion: "6.3", electronegativity: "1.69", atomicRadius: "161", oxidationStates: "+2", electronConfig: "[Kr] 4d¹⁰ 5s²", discoveredBy: "Friedrich Stromeyer", discoveryYear: "1817", namedBy: "Do grego 'kadmeia' (calamina)" },
+            { number: 49, symbol: "In", name: "Índio", category: "post-transition", atomicMass: "114.82", density: "7.31", phase: "Sólido", meltingPoint: "156.60 °C", boilingPoint: "2072 °C", heatFusion: "3.26", electronegativity: "1.78", atomicRadius: "156", oxidationStates: "+3", electronConfig: "[Kr] 4d¹⁰ 5s² 5p¹", discoveredBy: "Ferdinand Reich", discoveryYear: "1863", namedBy: "Por sua linha de espectro índigo" },
+            { number: 50, symbol: "Sn", name: "Estanho", category: "post-transition", atomicMass: "118.71", density: "7.31", phase: "Sólido", meltingPoint: "231.93 °C", boilingPoint: "2602 °C", heatFusion: "7.03", electronegativity: "1.96", atomicRadius: "145", oxidationStates: "+4, +2", electronConfig: "[Kr] 4d¹⁰ 5s² 5p²", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do latim 'stannum'" },
+            { number: 51, symbol: "Sb", name: "Antimônio", category: "metalloid", atomicMass: "121.76", density: "6.697", phase: "Sólido", meltingPoint: "630.63 °C", boilingPoint: "1587 °C", heatFusion: "19.7", electronegativity: "2.05", atomicRadius: "133", oxidationStates: "+5, +3, -3", electronConfig: "[Kr] 4d¹⁰ 5s² 5p³", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do grego 'anti + monos' (não sozinho)" },
+            { number: 52, symbol: "Te", name: "Telúrio", category: "metalloid", atomicMass: "127.60", density: "6.24", phase: "Sólido", meltingPoint: "449.51 °C", boilingPoint: "988 °C", heatFusion: "17.49", electronegativity: "2.1", atomicRadius: "123", oxidationStates: "+6, +4, -2", electronConfig: "[Kr] 4d¹⁰ 5s² 5p⁴", discoveredBy: "Franz-Joseph Müller von Reichenstein", discoveryYear: "1782", namedBy: "Do latim 'tellus' (terra)" },
+            { number: 53, symbol: "I", name: "Iodo", category: "halogen", atomicMass: "126.90", density: "4.93", phase: "Sólido", meltingPoint: "113.7 °C", boilingPoint: "184.3 °C", heatFusion: "15.52", electronegativity: "2.66", atomicRadius: "115", oxidationStates: "+7, +5, +1, -1", electronConfig: "[Kr] 4d¹⁰ 5s² 5p⁵", discoveredBy: "Bernard Courtois", discoveryYear: "1811", namedBy: "Do grego 'iodes' (violeta)" },
+            { number: 54, symbol: "Xe", name: "Xenônio", category: "noble-gas", atomicMass: "131.29", density: "0.005887", phase: "Gás", meltingPoint: "-111.75 °C", boilingPoint: "-108.12 °C", heatFusion: "2.3", electronegativity: "2.6", atomicRadius: "108", oxidationStates: "0", electronConfig: "[Kr] 4d¹⁰ 5s² 5p⁶", discoveredBy: "William Ramsay", discoveryYear: "1898", namedBy: "Do grego 'xenos' (estrangeiro)" },
+            
+            // Período 6
+            { number: 55, symbol: "Cs", name: "Césio", category: "alkali-metal", atomicMass: "132.91", density: "1.93", phase: "Sólido", meltingPoint: "28.44 °C", boilingPoint: "671 °C", heatFusion: "2.09", electronegativity: "0.79", atomicRadius: "298", oxidationStates: "+1", electronConfig: "[Xe] 6s¹", discoveredBy: "Robert Bunsen", discoveryYear: "1860", namedBy: "Do latim 'caesius' (azul-céu)" },
+            { number: 56, symbol: "Ba", name: "Bário", category: "alkaline-earth", atomicMass: "137.33", density: "3.51", phase: "Sólido", meltingPoint: "727 °C", boilingPoint: "1845 °C", heatFusion: "7.12", electronegativity: "0.89", atomicRadius: "253", oxidationStates: "+2", electronConfig: "[Xe] 6s²", discoveredBy: "Carl Wilhelm Scheele", discoveryYear: "1772", namedBy: "Do grego 'barys' (pesado)" },
+            { number: 57, symbol: "La", name: "Lantânio", category: "lanthanide", atomicMass: "138.91", density: "6.15", phase: "Sólido", meltingPoint: "920 °C", boilingPoint: "3464 °C", heatFusion: "6.2", electronegativity: "1.10", atomicRadius: "195", oxidationStates: "+3", electronConfig: "[Xe] 5d¹ 6s²", discoveredBy: "Carl Gustaf Mosander", discoveryYear: "1839", namedBy: "Do grego 'lanthanein' (escondido)" },
+            { number: 58, symbol: "Ce", name: "Cério", category: "lanthanide", atomicMass: "140.12", density: "6.77", phase: "Sólido", meltingPoint: "795 °C", boilingPoint: "3443 °C", heatFusion: "5.46", electronegativity: "1.12", atomicRadius: "185", oxidationStates: "+4, +3", electronConfig: "[Xe] 4f¹ 5d¹ 6s²", discoveredBy: "Martin Heinrich Klaproth", discoveryYear: "1803", namedBy: "Do asteroide Ceres" },
+            { number: 59, symbol: "Pr", name: "Praseodímio", category: "lanthanide", atomicMass: "140.91", density: "6.77", phase: "Sólido", meltingPoint: "935 °C", boilingPoint: "3520 °C", heatFusion: "6.89", electronegativity: "1.13", atomicRadius: "185", oxidationStates: "+3", electronConfig: "[Xe] 4f³ 6s²", discoveredBy: "Carl Auer von Welsbach", discoveryYear: "1885", namedBy: "Do grego 'prasios didymos' (gêmeo verde)" },
+            { number: 60, symbol: "Nd", name: "Neodímio", category: "lanthanide", atomicMass: "144.24", density: "7.01", phase: "Sólido", meltingPoint: "1024 °C", boilingPoint: "3074 °C", heatFusion: "7.14", electronegativity: "1.14", atomicRadius: "185", oxidationStates: "+3", electronConfig: "[Xe] 4f⁴ 6s²", discoveredBy: "Carl Auer von Welsbach", discoveryYear: "1885", namedBy: "Do grego 'neos didymos' (novo gêmeo)" },
+            { number: 61, symbol: "Pm", name: "Promécio", category: "lanthanide", atomicMass: "145", density: "7.26", phase: "Sólido", meltingPoint: "1042 °C", boilingPoint: "3000 °C", heatFusion: "7.7", electronegativity: "1.13", atomicRadius: "185", oxidationStates: "+3", electronConfig: "[Xe] 4f⁵ 6s²", discoveredBy: "Jacob A. Marinsky", discoveryYear: "1945", namedBy: "Do titã Prometeu" },
+            { number: 62, symbol: "Sm", name: "Samário", category: "lanthanide", atomicMass: "150.36", density: "7.52", phase: "Sólido", meltingPoint: "1072 °C", boilingPoint: "1794 °C", heatFusion: "8.6", electronegativity: "1.17", atomicRadius: "185", oxidationStates: "+3, +2", electronConfig: "[Xe] 4f⁶ 6s²", discoveredBy: "Paul-Émile Lecoq de Boisbaudran", discoveryYear: "1879", namedBy: "Do mineral samarskita" },
+            { number: 63, symbol: "Eu", name: "Európio", category: "lanthanide", atomicMass: "151.96", density: "5.24", phase: "Sólido", meltingPoint: "822 °C", boilingPoint: "1597 °C", heatFusion: "9.21", electronegativity: "1.2", atomicRadius: "185", oxidationStates: "+3, +2", electronConfig: "[Xe] 4f⁷ 6s²", discoveredBy: "Eugène-Anatole Demarçay", discoveryYear: "1896", namedBy: "Do continente Europa" },
+            { number: 64, symbol: "Gd", name: "Gadolínio", category: "lanthanide", atomicMass: "157.25", density: "7.90", phase: "Sólido", meltingPoint: "1312 °C", boilingPoint: "3273 °C", heatFusion: "10.05", electronegativity: "1.2", atomicRadius: "180", oxidationStates: "+3", electronConfig: "[Xe] 4f⁷ 5d¹ 6s²", discoveredBy: "Jean Charles Galissard de Marignac", discoveryYear: "1880", namedBy: "De Johan Gadolin" },
+            { number: 65, symbol: "Tb", name: "Térbio", category: "lanthanide", atomicMass: "158.93", density: "8.23", phase: "Sólido", meltingPoint: "1356 °C", boilingPoint: "3230 °C", heatFusion: "10.8", electronegativity: "1.2", atomicRadius: "175", oxidationStates: "+4, +3", electronConfig: "[Xe] 4f⁹ 6s²", discoveredBy: "Carl Gustaf Mosander", discoveryYear: "1843", namedBy: "De Ytterby, Suécia" },
+            { number: 66, symbol: "Dy", name: "Disprósio", category: "lanthanide", atomicMass: "162.50", density: "8.55", phase: "Sólido", meltingPoint: "1407 °C", boilingPoint: "2567 °C", heatFusion: "11.06", electronegativity: "1.22", atomicRadius: "175", oxidationStates: "+3", electronConfig: "[Xe] 4f¹⁰ 6s²", discoveredBy: "Paul-Émile Lecoq de Boisbaudran", discoveryYear: "1886", namedBy: "Do grego 'dysprositos' (difícil de obter)" },
+            { number: 67, symbol: "Ho", name: "Hólmio", category: "lanthanide", atomicMass: "164.93", density: "8.80", phase: "Sólido", meltingPoint: "1461 °C", boilingPoint: "2720 °C", heatFusion: "17", electronegativity: "1.23", atomicRadius: "175", oxidationStates: "+3", electronConfig: "[Xe] 4f¹¹ 6s²", discoveredBy: "Marc Delafontaine", discoveryYear: "1878", namedBy: "De Estocolmo (em latim: Holmia)" },
+            { number: 68, symbol: "Er", name: "Érbio", category: "lanthanide", atomicMass: "167.26", density: "9.07", phase: "Sólido", meltingPoint: "1529 °C", boilingPoint: "2868 °C", heatFusion: "19.9", electronegativity: "1.24", atomicRadius: "175", oxidationStates: "+3", electronConfig: "[Xe] 4f¹² 6s²", discoveredBy: "Carl Gustaf Mosander", discoveryYear: "1843", namedBy: "De Ytterby, Suécia" },
+            { number: 69, symbol: "Tm", name: "Túlio", category: "lanthanide", atomicMass: "168.93", density: "9.32", phase: "Sólido", meltingPoint: "1545 °C", boilingPoint: "1950 °C", heatFusion: "16.84", electronegativity: "1.25", atomicRadius: "175", oxidationStates: "+3, +2", electronConfig: "[Xe] 4f¹³ 6s²", discoveredBy: "Per Teodor Cleve", discoveryYear: "1879", namedBy: "De Thule (nome mítico para Escandinávia)" },
+            { number: 70, symbol: "Yb", name: "Itérbio", category: "lanthanide", atomicMass: "173.05", density: "6.90", phase: "Sólido", meltingPoint: "819 °C", boilingPoint: "1196 °C", heatFusion: "7.66", electronegativity: "1.1", atomicRadius: "175", oxidationStates: "+3, +2", electronConfig: "[Xe] 4f¹⁴ 6s²", discoveredBy: "Jean Charles Galissard de Marignac", discoveryYear: "1878", namedBy: "De Ytterby, Suécia" },
+            { number: 71, symbol: "Lu", name: "Lutécio", category: "lanthanide", atomicMass: "174.97", density: "9.84", phase: "Sólido", meltingPoint: "1663 °C", boilingPoint: "3402 °C", heatFusion: "22", electronegativity: "1.27", atomicRadius: "175", oxidationStates: "+3", electronConfig: "[Xe] 4f¹⁴ 5d¹ 6s²", discoveredBy: "Georges Urbain", discoveryYear: "1907", namedBy: "De Lutetia (nome latino de Paris)" },
+            { number: 72, symbol: "Hf", name: "Háfnio", category: "transition-metal", atomicMass: "178.49", density: "13.31", phase: "Sólido", meltingPoint: "2233 °C", boilingPoint: "4603 °C", heatFusion: "25.5", electronegativity: "1.3", atomicRadius: "159", oxidationStates: "+4", electronConfig: "[Xe] 4f¹⁴ 5d² 6s²", discoveredBy: "Dirk Coster", discoveryYear: "1923", namedBy: "De Hafnia (nome latino de Copenhague)" },
+            { number: 73, symbol: "Ta", name: "Tântalo", category: "transition-metal", atomicMass: "180.95", density: "16.65", phase: "Sólido", meltingPoint: "3017 °C", boilingPoint: "5458 °C", heatFusion: "36", electronegativity: "1.5", atomicRadius: "149", oxidationStates: "+5", electronConfig: "[Xe] 4f¹⁴ 5d³ 6s²", discoveredBy: "Anders Gustaf Ekeberg", discoveryYear: "1802", namedBy: "De Tântalo, figura da mitologia grega" },
+            { number: 74, symbol: "W", name: "Tungstênio", category: "transition-metal", atomicMass: "183.84", density: "19.25", phase: "Sólido", meltingPoint: "3422 °C", boilingPoint: "5930 °C", heatFusion: "35", electronegativity: "2.36", atomicRadius: "141", oxidationStates: "+6", electronConfig: "[Xe] 4f¹⁴ 5d⁴ 6s²", discoveredBy: "Juan José Elhuyar", discoveryYear: "1783", namedBy: "Do sueco 'tung sten' (pedra pesada)" },
+            { number: 75, symbol: "Re", name: "Rênio", category: "transition-metal", atomicMass: "186.21", density: "21.02", phase: "Sólido", meltingPoint: "3186 °C", boilingPoint: "5596 °C", heatFusion: "33", electronegativity: "1.9", atomicRadius: "137", oxidationStates: "+7, +6, +4", electronConfig: "[Xe] 4f¹⁴ 5d⁵ 6s²", discoveredBy: "Walter Noddack", discoveryYear: "1925", namedBy: "Do latim 'Rhenus' (rio Reno)" },
+            { number: 76, symbol: "Os", name: "Ósmio", category: "transition-metal", atomicMass: "190.23", density: "22.59", phase: "Sólido", meltingPoint: "3033 °C", boilingPoint: "5012 °C", heatFusion: "31", electronegativity: "2.2", atomicRadius: "135", oxidationStates: "+4, +3", electronConfig: "[Xe] 4f¹⁴ 5d⁶ 6s²", discoveredBy: "Smithson Tennant", discoveryYear: "1803", namedBy: "Do grego 'osme' (cheiro)" },
+            { number: 77, symbol: "Ir", name: "Irídio", category: "transition-metal", atomicMass: "192.22", density: "22.56", phase: "Sólido", meltingPoint: "2446 °C", boilingPoint: "4428 °C", heatFusion: "26", electronegativity: "2.20", atomicRadius: "136", oxidationStates: "+4, +3", electronConfig: "[Xe] 4f¹⁴ 5d⁷ 6s²", discoveredBy: "Smithson Tennant", discoveryYear: "1803", namedBy: "De Íris, deusa grega do arco-íris" },
+            { number: 78, symbol: "Pt", name: "Platina", category: "transition-metal", atomicMass: "195.08", density: "21.45", phase: "Sólido", meltingPoint: "1768.3 °C", boilingPoint: "3825 °C", heatFusion: "20", electronegativity: "2.28", atomicRadius: "139", oxidationStates: "+4, +2", electronConfig: "[Xe] 4f¹⁴ 5d⁹ 6s¹", discoveredBy: "Antonio de Ulloa", discoveryYear: "1735", namedBy: "Do espanhol 'platina' (pequena prata)" },
+            { number: 79, symbol: "Au", name: "Ouro", category: "transition-metal", atomicMass: "196.97", density: "19.32", phase: "Sólido", meltingPoint: "1064.18 °C", boilingPoint: "2970 °C", heatFusion: "12.55", electronegativity: "2.54", atomicRadius: "144", oxidationStates: "+3, +1", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s¹", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do latim 'aurum'" },
+            { number: 80, symbol: "Hg", name: "Mercúrio", category: "transition-metal", atomicMass: "200.59", density: "13.55", phase: "Líquido", meltingPoint: "-38.83 °C", boilingPoint: "356.73 °C", heatFusion: "2.29", electronegativity: "2.00", atomicRadius: "151", oxidationStates: "+2, +1", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s²", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "De Mercúrio, mensageiro dos deuses" },
+            { number: 81, symbol: "Tl", name: "Tálio", category: "post-transition", atomicMass: "204.38", density: "11.85", phase: "Sólido", meltingPoint: "304 °C", boilingPoint: "1473 °C", heatFusion: "4.14", electronegativity: "1.62", atomicRadius: "170", oxidationStates: "+3, +1", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹", discoveredBy: "William Crookes", discoveryYear: "1861", namedBy: "Do grego 'thallos' (broto verde)" },
+            { number: 82, symbol: "Pb", name: "Chumbo", category: "post-transition", atomicMass: "207.2", density: "11.34", phase: "Sólido", meltingPoint: "327.46 °C", boilingPoint: "1749 °C", heatFusion: "4.77", electronegativity: "2.33", atomicRadius: "175", oxidationStates: "+4, +2", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²", discoveredBy: "Conhecido desde a antiguidade", discoveryYear: "Antiguidade", namedBy: "Do anglo-saxão 'lead'" },
+            { number: 83, symbol: "Bi", name: "Bismuto", category: "post-transition", atomicMass: "208.98", density: "9.78", phase: "Sólido", meltingPoint: "271.3 °C", boilingPoint: "1564 °C", heatFusion: "10.9", electronegativity: "2.02", atomicRadius: "155", oxidationStates: "+5, +3", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³", discoveredBy: "Claude François Geoffroy", discoveryYear: "1753", namedBy: "Do alemão 'weisse masse' (massa branca)" },
+            { number: 84, symbol: "Po", name: "Polônio", category: "metalloid", atomicMass: "209", density: "9.20", phase: "Sólido", meltingPoint: "254 °C", boilingPoint: "962 °C", heatFusion: "13", electronegativity: "2.0", atomicRadius: "167", oxidationStates: "+4, +2", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴", discoveredBy: "Pierre Curie", discoveryYear: "1898", namedBy: "Da Polônia, terra natal de Marie Curie" },
+            { number: 85, symbol: "At", name: "Astato", category: "halogen", atomicMass: "210", density: "7", phase: "Sólido", meltingPoint: "302 °C", boilingPoint: "337 °C", heatFusion: "6", electronegativity: "2.2", atomicRadius: "140", oxidationStates: "-1, +1, +3, +5, +7", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵", discoveredBy: "Dale R. Corson", discoveryYear: "1940", namedBy: "Do grego 'astatos' (instável)" },
+            { number: 86, symbol: "Rn", name: "Radônio", category: "noble-gas", atomicMass: "222", density: "0.00973", phase: "Gás", meltingPoint: "-71 °C", boilingPoint: "-61.7 °C", heatFusion: "3", electronegativity: "2.2", atomicRadius: "120", oxidationStates: "0", electronConfig: "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶", discoveredBy: "Friedrich Ernst Dorn", discoveryYear: "1900", namedBy: "Do elemento rádio" },
+            
+            // Período 7
+            { number: 87, symbol: "Fr", name: "Frâncio", category: "alkali-metal", atomicMass: "223", density: "2.48", phase: "Sólido", meltingPoint: "27 °C", boilingPoint: "677 °C", heatFusion: "2", electronegativity: "0.7", atomicRadius: "348", oxidationStates: "+1", electronConfig: "[Rn] 7s¹", discoveredBy: "Marguerite Perey", discoveryYear: "1939", namedBy: "Da França" },
+            { number: 88, symbol: "Ra", name: "Rádio", category: "alkaline-earth", atomicMass: "226", density: "5.5", phase: "Sólido", meltingPoint: "700 °C", boilingPoint: "1737 °C", heatFusion: "8.5", electronegativity: "0.9", atomicRadius: "283", oxidationStates: "+2", electronConfig: "[Rn] 7s²", discoveredBy: "Marie Curie", discoveryYear: "1898", namedBy: "Do latim 'radius' (raio)" },
+            { number: 89, symbol: "Ac", name: "Actínio", category: "actinide", atomicMass: "227", density: "10.07", phase: "Sólido", meltingPoint: "1050 °C", boilingPoint: "3200 °C", heatFusion: "14", electronegativity: "1.1", atomicRadius: "260", oxidationStates: "+3", electronConfig: "[Rn] 6d¹ 7s²", discoveredBy: "Friedrich Oskar Giesel", discoveryYear: "1902", namedBy: "Do grego 'aktis' (raio)" },
+            { number: 90, symbol: "Th", name: "Tório", category: "actinide", atomicMass: "232.04", density: "11.72", phase: "Sólido", meltingPoint: "1750 °C", boilingPoint: "4788 °C", heatFusion: "16", electronegativity: "1.3", atomicRadius: "237", oxidationStates: "+4", electronConfig: "[Rn] 6d² 7s²", discoveredBy: "Jöns Jacob Berzelius", discoveryYear: "1828", namedBy: "De Thor, deus nórdico do trovão" },
+            { number: 91, symbol: "Pa", name: "Protactínio", category: "actinide", atomicMass: "231.04", density: "15.37", phase: "Sólido", meltingPoint: "1572 °C", boilingPoint: "4000 °C", heatFusion: "12.3", electronegativity: "1.5", atomicRadius: "243", oxidationStates: "+5, +4", electronConfig: "[Rn] 5f² 6d¹ 7s²", discoveredBy: "William Crookes", discoveryYear: "1900", namedBy: "Do grego 'protos' (primeiro) e actínio" },
+            { number: 92, symbol: "U", name: "Urânio", category: "actinide", atomicMass: "238.03", density: "19.05", phase: "Sólido", meltingPoint: "1132.2 °C", boilingPoint: "4131 °C", heatFusion: "14", electronegativity: "1.38", atomicRadius: "240", oxidationStates: "+6, +4", electronConfig: "[Rn] 5f³ 6d¹ 7s²", discoveredBy: "Martin Heinrich Klaproth", discoveryYear: "1789", namedBy: "Do planeta Urano" },
+            { number: 93, symbol: "Np", name: "Netúnio", category: "actinide", atomicMass: "237", density: "20.45", phase: "Sólido", meltingPoint: "644 °C", boilingPoint: "4000 °C", heatFusion: "5", electronegativity: "1.36", atomicRadius: "221", oxidationStates: "+6, +5, +4", electronConfig: "[Rn] 5f⁴ 6d¹ 7s²", discoveredBy: "Edwin McMillan", discoveryYear: "1940", namedBy: "Do planeta Netuno" },
+            { number: 94, symbol: "Pu", name: "Plutônio", category: "actinide", atomicMass: "244", density: "19.84", phase: "Sólido", meltingPoint: "639.4 °C", boilingPoint: "3228 °C", heatFusion: "2.8", electronegativity: "1.28", atomicRadius: "243", oxidationStates: "+6, +5, +4", electronConfig: "[Rn] 5f⁶ 7s²", discoveredBy: "Glenn T. Seaborg", discoveryYear: "1940", namedBy: "Do planeta Plutão" },
+            { number: 95, symbol: "Am", name: "Amerício", category: "actinide", atomicMass: "243", density: "13.69", phase: "Sólido", meltingPoint: "1176 °C", boilingPoint: "2607 °C", heatFusion: "14.4", electronegativity: "1.13", atomicRadius: "244", oxidationStates: "+6, +5, +4, +3", electronConfig: "[Rn] 5f⁷ 7s²", discoveredBy: "Glenn T. Seaborg", discoveryYear: "1944", namedBy: "Do continente América" },
+            { number: 96, symbol: "Cm", name: "Cúrio", category: "actinide", atomicMass: "247", density: "13.51", phase: "Sólido", meltingPoint: "1340 °C", boilingPoint: "3110 °C", heatFusion: "15", electronegativity: "1.28", atomicRadius: "245", oxidationStates: "+3", electronConfig: "[Rn] 5f⁷ 6d¹ 7s²", discoveredBy: "Glenn T. Seaborg", discoveryYear: "1944", namedBy: "De Pierre e Marie Curie" },
+            { number: 97, symbol: "Bk", name: "Berquélio", category: "actinide", atomicMass: "247", density: "14.78", phase: "Sólido", meltingPoint: "986 °C", boilingPoint: "2627 °C", heatFusion: "7", electronegativity: "1.3", atomicRadius: "244", oxidationStates: "+4, +3", electronConfig: "[Rn] 5f⁹ 7s²", discoveredBy: "Stanley G. Thompson", discoveryYear: "1949", namedBy: "De Berkeley, Califórnia" },
+            { number: 98, symbol: "Cf", name: "Califórnio", category: "actinide", atomicMass: "251", density: "15.1", phase: "Sólido", meltingPoint: "900 °C", boilingPoint: "1470 °C", heatFusion: "–", electronegativity: "1.3", atomicRadius: "245", oxidationStates: "+3", electronConfig: "[Rn] 5f¹⁰ 7s²", discoveredBy: "Stanley G. Thompson", discoveryYear: "1950", namedBy: "Do estado da Califórnia" },
+            { number: 99, symbol: "Es", name: "Einstênio", category: "actinide", atomicMass: "252", density: "13.5", phase: "Sólido", meltingPoint: "860 °C", boilingPoint: "–", heatFusion: "–", electronegativity: "1.3", atomicRadius: "245", oxidationStates: "+3", electronConfig: "[Rn] 5f¹¹ 7s²", discoveredBy: "Albert Ghiorso", discoveryYear: "1952", namedBy: "De Albert Einstein" },
+            { number: 100, symbol: "Fm", name: "Férmio", category: "actinide", atomicMass: "257", density: "–", phase: "Sólido", meltingPoint: "1527 °C", boilingPoint: "–", heatFusion: "–", electronegativity: "1.3", atomicRadius: "245", oxidationStates: "+3", electronConfig: "[Rn] 5f¹² 7s²", discoveredBy: "Albert Ghiorso", discoveryYear: "1952", namedBy: "De Enrico Fermi" },
+            { number: 101, symbol: "Md", name: "Mendelévio", category: "actinide", atomicMass: "258", density: "–", phase: "Sólido", meltingPoint: "827 °C", boilingPoint: "–", heatFusion: "–", electronegativity: "1.3", atomicRadius: "246", oxidationStates: "+3, +2", electronConfig: "[Rn] 5f¹³ 7s²", discoveredBy: "Albert Ghiorso", discoveryYear: "1955", namedBy: "De Dmitri Mendeleev" },
+            { number: 102, symbol: "No", name: "Nobélio", category: "actinide", atomicMass: "259", density: "–", phase: "Sólido", meltingPoint: "827 °C", boilingPoint: "–", heatFusion: "–", electronegativity: "1.3", atomicRadius: "246", oxidationStates: "+3, +2", electronConfig: "[Rn] 5f¹⁴ 7s²", discoveredBy: "Albert Ghiorso", discoveryYear: "1958", namedBy: "De Alfred Nobel" },
+            { number: 103, symbol: "Lr", name: "Laurêncio", category: "actinide", atomicMass: "266", density: "–", phase: "Sólido", meltingPoint: "1627 °C", boilingPoint: "–", heatFusion: "–", electronegativity: "1.3", atomicRadius: "246", oxidationStates: "+3", electronConfig: "[Rn] 5f¹⁴ 6d¹ 7s²", discoveredBy: "Albert Ghiorso", discoveryYear: "1961", namedBy: "De Ernest O. Lawrence" },
+            { number: 104, symbol: "Rf", name: "Rutherfórdio", category: "transition-metal", atomicMass: "267", density: "23.2", phase: "Sólido", meltingPoint: "2100 °C", boilingPoint: "5500 °C", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+4", electronConfig: "[Rn] 5f¹⁴ 6d² 7s²", discoveredBy: "Georgy Flerov", discoveryYear: "1964", namedBy: "De Ernest Rutherford" },
+            { number: 105, symbol: "Db", name: "Dúbnio", category: "transition-metal", atomicMass: "268", density: "29.3", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+5", electronConfig: "[Rn] 5f¹⁴ 6d³ 7s²", discoveredBy: "Georgy Flerov", discoveryYear: "1967", namedBy: "De Dubna, Rússia" },
+            { number: 106, symbol: "Sg", name: "Seabórgio", category: "transition-metal", atomicMass: "269", density: "35.0", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+6", electronConfig: "[Rn] 5f¹⁴ 6d⁴ 7s²", discoveredBy: "Albert Ghiorso", discoveryYear: "1974", namedBy: "De Glenn T. Seaborg" },
+            { number: 107, symbol: "Bh", name: "Bóhrio", category: "transition-metal", atomicMass: "270", density: "37.1", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+7", electronConfig: "[Rn] 5f¹⁴ 6d⁵ 7s²", discoveredBy: "Peter Armbruster", discoveryYear: "1981", namedBy: "De Niels Bohr" },
+            { number: 108, symbol: "Hs", name: "Hássio", category: "transition-metal", atomicMass: "269", density: "41", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+8", electronConfig: "[Rn] 5f¹⁴ 6d⁶ 7s²", discoveredBy: "Peter Armbruster", discoveryYear: "1984", namedBy: "De Hesse, Alemanha" },
+            { number: 109, symbol: "Mt", name: "Meitnério", category: "unknown", atomicMass: "278", density: "37.4", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+9, +8, +6, +4, +3, +1", electronConfig: "[Rn] 5f¹⁴ 6d⁷ 7s²", discoveredBy: "Peter Armbruster", discoveryYear: "1982", namedBy: "De Lise Meitner" },
+            { number: 110, symbol: "Ds", name: "Darmstádio", category: "unknown", atomicMass: "281", density: "34.8", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+8, +6, +4, +2, 0", electronConfig: "[Rn] 5f¹⁴ 6d⁹ 7s¹", discoveredBy: "Peter Armbruster", discoveryYear: "1994", namedBy: "De Darmstadt, Alemanha" },
+            { number: 111, symbol: "Rg", name: "Roentgênio", category: "unknown", atomicMass: "282", density: "28.7", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+5, +3, +1, -1", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s¹", discoveredBy: "Peter Armbruster", discoveryYear: "1994", namedBy: "De Wilhelm Conrad Röntgen" },
+            { number: 112, symbol: "Cn", name: "Copernício", category: "post-transition", atomicMass: "285", density: "23.7", phase: "Líquido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+2", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s²", discoveredBy: "Peter Armbruster", discoveryYear: "1996", namedBy: "De Nicolau Copérnico" },
+            { number: 113, symbol: "Nh", name: "Nihônio", category: "unknown", atomicMass: "286", density: "16", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+3, +1", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹", discoveredBy: "RIKEN", discoveryYear: "2004", namedBy: "De 'Nihon' (Japão)" },
+            { number: 114, symbol: "Fl", name: "Fleróvio", category: "post-transition", atomicMass: "289", density: "14", phase: "Líquido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+2", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²", discoveredBy: "JINR", discoveryYear: "1999", namedBy: "De Georgy Flyorov" },
+            { number: 115, symbol: "Mc", name: "Moscóvio", category: "unknown", atomicMass: "290", density: "13.5", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+3, +1", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³", discoveredBy: "JINR", discoveryYear: "2003", namedBy: "De Moscou, Rússia" },
+            { number: 116, symbol: "Lv", name: "Livermório", category: "unknown", atomicMass: "293", density: "12.9", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+4, +2", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴", discoveredBy: "JINR", discoveryYear: "2000", namedBy: "De Lawrence Livermore National Laboratory" },
+            { number: 117, symbol: "Ts", name: "Tennessino", category: "unknown", atomicMass: "294", density: "7.2", phase: "Sólido", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+5, +3, +1, -1", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵", discoveredBy: "JINR", discoveryYear: "2010", namedBy: "Do Tennessee, EUA" },
+            { number: 118, symbol: "Og", name: "Oganessono", category: "noble-gas", atomicMass: "294", density: "5.0", phase: "Gás", meltingPoint: "–", boilingPoint: "–", heatFusion: "–", electronegativity: "–", atomicRadius: "–", oxidationStates: "+6, +4, +2, +1, 0, -1", electronConfig: "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶", discoveredBy: "JINR", discoveryYear: "2006", namedBy: "De Yuri Oganessian" }
+        ];
+
+        // Posições na tabela periódica (simplificada para 18 colunas)
+        const positions = {
+            // Linha 1
+            1: { row: 1, col: 1 },
+            2: { row: 1, col: 18 },
+            
+            // Linha 2
+            3: { row: 2, col: 1 },
+            4: { row: 2, col: 2 },
+            5: { row: 2, col: 13 },
+            6: { row: 2, col: 14 },
+            7: { row: 2, col: 15 },
+            8: { row: 2, col: 16 },
+            9: { row: 2, col: 17 },
+            10: { row: 2, col: 18 },
+            
+            // Linha 3
+            11: { row: 3, col: 1 },
+            12: { row: 3, col: 2 },
+            13: { row: 3, col: 13 },
+            14: { row: 3, col: 14 },
+            15: { row: 3, col: 15 },
+            16: { row: 3, col: 16 },
+            17: { row: 3, col: 17 },
+            18: { row: 3, col: 18 },
+            
+            // Linha 4
+            19: { row: 4, col: 1 },
+            20: { row: 4, col: 2 },
+            21: { row: 4, col: 3 },
+            22: { row: 4, col: 4 },
+            23: { row: 4, col: 5 },
+            24: { row: 4, col: 6 },
+            25: { row: 4, col: 7 },
+            26: { row: 4, col: 8 },
+            27: { row: 4, col: 9 },
+            28: { row: 4, col: 10 },
+            29: { row: 4, col: 11 },
+            30: { row: 4, col: 12 },
+            31: { row: 4, col: 13 },
+            32: { row: 4, col: 14 },
+            33: { row: 4, col: 15 },
+            34: { row: 4, col: 16 },
+            35: { row: 4, col: 17 },
+            36: { row: 4, col: 18 },
+            
+            // Linha 5
+            37: { row: 5, col: 1 },
+            38: { row: 5, col: 2 },
+            39: { row: 5, col: 3 },
+            40: { row: 5, col: 4 },
+            41: { row: 5, col: 5 },
+            42: { row: 5, col: 6 },
+            43: { row: 5, col: 7 },
+            44: { row: 5, col: 8 },
+            45: { row: 5, col: 9 },
+            46: { row: 5, col: 10 },
+            47: { row: 5, col: 11 },
+            48: { row: 5, col: 12 },
+            49: { row: 5, col: 13 },
+            50: { row: 5, col: 14 },
+            51: { row: 5, col: 15 },
+            52: { row: 5, col: 16 },
+            53: { row: 5, col: 17 },
+            54: { row: 5, col: 18 },
+            
+            // Linha 6
+            55: { row: 6, col: 1 },
+            56: { row: 6, col: 2 },
+            // Lantanídeos
+            57: { row: 9, col: 3 },
+            58: { row: 9, col: 4 },
+            59: { row: 9, col: 5 },
+            60: { row: 9, col: 6 },
+            61: { row: 9, col: 7 },
+            62: { row: 9, col: 8 },
+            63: { row: 9, col: 9 },
+            64: { row: 9, col: 10 },
+            65: { row: 9, col: 11 },
+            66: { row: 9, col: 12 },
+            67: { row: 9, col: 13 },
+            68: { row: 9, col: 14 },
+            69: { row: 9, col: 15 },
+            70: { row: 9, col: 16 },
+            71: { row: 9, col: 17 },
+            // Continuação da linha 6
+            72: { row: 6, col: 4 },
+            73: { row: 6, col: 5 },
+            74: { row: 6, col: 6 },
+            75: { row: 6, col: 7 },
+            76: { row: 6, col: 8 },
+            77: { row: 6, col: 9 },
+            78: { row: 6, col: 10 },
+            79: { row: 6, col: 11 },
+            80: { row: 6, col: 12 },
+            81: { row: 6, col: 13 },
+            82: { row: 6, col: 14 },
+            83: { row: 6, col: 15 },
+            84: { row: 6, col: 16 },
+            85: { row: 6, col: 17 },
+            86: { row: 6, col: 18 },
+            
+            // Linha 7
+            87: { row: 7, col: 1 },
+            88: { row: 7, col: 2 },
+            // Actinídeos
+            89: { row: 10, col: 3 },
+            90: { row: 10, col: 4 },
+            91: { row: 10, col: 5 },
+            92: { row: 10, col: 6 },
+            93: { row: 10, col: 7 },
+            94: { row: 10, col: 8 },
+            95: { row: 10, col: 9 },
+            96: { row: 10, col: 10 },
+            97: { row: 10, col: 11 },
+            98: { row: 10, col: 12 },
+            99: { row: 10, col: 13 },
+            100: { row: 10, col: 14 },
+            101: { row: 10, col: 15 },
+            102: { row: 10, col: 16 },
+            103: { row: 10, col: 17 },
+            // Continuação da linha 7
+            104: { row: 7, col: 4 },
+            105: { row: 7, col: 5 },
+            106: { row: 7, col: 6 },
+            107: { row: 7, col: 7 },
+            108: { row: 7, col: 8 },
+            109: { row: 7, col: 9 },
+            110: { row: 7, col: 10 },
+            111: { row: 7, col: 11 },
+            112: { row: 7, col: 12 },
+            113: { row: 7, col: 13 },
+            114: { row: 7, col: 14 },
+            115: { row: 7, col: 15 },
+            116: { row: 7, col: 16 },
+            117: { row: 7, col: 17 },
+            118: { row: 7, col: 18 }
+        };
+
+        // Gerar a tabela periódica
+        const periodicTable = document.getElementById('periodicTable');
+        
+        // Criar células para 10 linhas (incluindo lantanídeos e actinídeos) e 18 colunas
+        for (let row = 1; row <= 10; row++) {
+            for (let col = 1; col <= 18; col++) {
+                const elementCell = document.createElement('div');
+                
+                // Verificar se temos um elemento nesta posição
+                const elementNumber = Object.keys(positions).find(num => 
+                    positions[num].row === row && positions[num].col === col);
+                
+                if (elementNumber) {
+                    const elementData = elements.find(e => e.number == elementNumber);
+                    
+                    if (elementData) {
+                        elementCell.classList.add('element', elementData.category);
+                        elementCell.innerHTML = `
+                            <div class="number">${elementData.number}</div>
+                            <div class="symbol">${elementData.symbol}</div>
+                            <div class="name">${elementData.name}</div>
+                        `;
+                        
+                        // Adicionar evento de clique
+                        elementCell.addEventListener('click', () => showElementInfo(elementData));
+                    }
+                } else {
+                    // Espaço vazio
+                    if (row <= 7 || (row >= 9 && col >= 3 && col <= 17)) {
+                        elementCell.classList.add('element', 'empty-space');
+                    } else {
+                        elementCell.classList.add('empty');
+                    }
+                }
+                
+                // Posicionar o elemento na grade
+                elementCell.style.gridRow = row;
+                elementCell.style.gridColumn = col;
+                
+                periodicTable.appendChild(elementCell);
+            }
+        }
+
+        // Modal functions
+        const modal = document.getElementById('elementModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Correção para fechar o modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Função para exibir informações do elemento
+        function showElementInfo(element) {
+            document.getElementById('modalSymbol').textContent = element.symbol;
+            document.getElementById('modalName').textContent = element.name;
+            document.getElementById('modalNumber').textContent = `Número Atômico: ${element.number}`;
+            document.getElementById('modalCategory').textContent = getCategoryName(element.category);
+            document.getElementById('atomicMass').textContent = `${element.atomicMass} u`;
+            document.getElementById('density').textContent = element.density ? `${element.density} g/cm³` : "Desconhecido";
+            document.getElementById('category').textContent = getCategoryName(element.category);
+            document.getElementById('phase').textContent = element.phase;
+            document.getElementById('meltingPoint').textContent = element.meltingPoint || "Desconhecido";
+            document.getElementById('boilingPoint').textContent = element.boilingPoint || "Desconhecido";
+            document.getElementById('heatFusion').textContent = element.heatFusion ? `${element.heatFusion} kJ/mol` : "Desconhecido";
+            document.getElementById('electronegativity').textContent = element.electronegativity || "Desconhecido";
+            document.getElementById('atomicRadius').textContent = element.atomicRadius ? `${element.atomicRadius} pm` : "Desconhecido";
+            document.getElementById('oxidationStates').textContent = element.oxidationStates || "Desconhecido";
+            document.getElementById('electronConfig').textContent = element.electronConfig;
+            document.getElementById('discoveredBy').textContent = element.discoveredBy || "Desconhecido";
+            document.getElementById('discoveryYear').textContent = element.discoveryYear || "Desconhecido";
+            document.getElementById('namedBy').textContent = element.namedBy || "Desconhecido";
+            
+            modal.classList.add('active');
+        }
+
+        // Obter nome completo da categoria
+        function getCategoryName(category) {
+            const categories = {
+                'alkali-metal': 'Metal Alcalino',
+                'alkaline-earth': 'Metal Alcalino-Terroso',
+                'transition-metal': 'Metal de Transição',
+                'metalloid': 'Semimetal',
+                'nonmetal': 'Não Metal',
+                'halogen': 'Halogênio',
+                'noble-gas': 'Gás Nobre',
+                'lanthanide': 'Lantanídeo',
+                'actinide': 'Actinídeo',
+                'post-transition': 'Metal Pós-Transição',
+                'unknown': 'Desconhecido'
+            };
+            
+            return categories[category] || category;
+        }
+
+        // Funcionalidade de pesquisa
+        const searchInput = document.getElementById('searchElement');
+        const searchButton = document.getElementById('searchButton');
+        
+        searchButton.addEventListener('click', searchElement);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') searchElement();
+        });
+        
+        function searchElement() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            if (!searchTerm) return;
+            
+            const foundElement = elements.find(element => 
+                element.name.toLowerCase().includes(searchTerm) || 
+                element.symbol.toLowerCase() === searchTerm ||
+                element.number == searchTerm
+            );
+            
+            if (foundElement) {
+                showElementInfo(foundElement);
+            } else {
+                alert("Elemento não encontrado. Tente novamente com o nome, símbolo ou número atômico.");
+            }
+        }
+    </script>
+</body>
+</html>
